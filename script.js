@@ -45,6 +45,12 @@ botonSumar.addEventListener('click', function () {
     actualizarCantidades();
   }
 });
+
+const botonBase = document.querySelector('#volver-base');
+botonBase.addEventListener('click', function () {
+  porciones = PORCIONES_BASE;
+  actualizarCantidades();
+});
 // 3. Contar los ingredientes marcados.
 function actualizarIngredientes() {
   let listos = 0;
