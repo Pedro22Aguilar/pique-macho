@@ -4,7 +4,6 @@ const botonSumar = document.querySelector('#sumar');
 const cantidades = document.querySelectorAll('.cantidad');
 const ingredientes = document.querySelectorAll('.ingrediente');
 const estadoIngredientes = document.querySelector('#estado-ingredientes');
-const botonReiniciar = document.querySelector('#reiniciar');
 const pasos = document.querySelectorAll('.paso-listo');
 const barraProgreso = document.querySelector('#progreso');
 const estadoPasos = document.querySelector('#estado-pasos');
@@ -60,18 +59,10 @@ function actualizarIngredientes() {
   } else {
     estadoIngredientes.textContent = `${listos} de ${ingredientes.length} ingredientes listos.`;
   }
-  botonReiniciar.disabled = listos === 0;
 }
 
 ingredientes.forEach(function (ingrediente) {
   ingrediente.addEventListener('change', actualizarIngredientes);
-});
-
-botonReiniciar.addEventListener('click', function () {
-  ingredientes.forEach(function (ingrediente) {
-    ingrediente.checked = false;
-  });
-  actualizarIngredientes();
 });
 // 4. Mostrar el avance de la preparación.
 function actualizarPasos() {
@@ -98,7 +89,6 @@ pasos.forEach(function (paso) {
 // 5. Mostrar los controles solo cuando JavaScript está disponible.
 document.querySelector('#control-porciones').hidden = false;
 document.querySelector('#progreso-cocina').hidden = false;
-botonReiniciar.hidden = false;
 document.querySelectorAll('.marcar-paso').forEach(function (control) {
   control.hidden = false;
 });
@@ -106,6 +96,3 @@ document.querySelectorAll('.marcar-paso').forEach(function (control) {
 actualizarCantidades();
 actualizarIngredientes();
 actualizarPasos();
-
- 
- 
